@@ -24,19 +24,6 @@ public class AccountAPITests extends BaseApiTest {
 
     private Map<String,String> user;
 
-    private boolean deleted =  false;
-
-    private int statusCode(String body){
-
-        return JsonPath.read(body,"$.responseCode");
-    }
-
-    private String resMessage(String body,String path){
-
-        return JsonPath.read(body,path);
-    }
-
-
     private void attach(String name, APIResponse apiResponse){
 
         Allure.addAttachment(name,"application/json",apiResponse.text());
@@ -119,58 +106,7 @@ public class AccountAPITests extends BaseApiTest {
 
         Assert.assertEquals(statusCode(deleteresponse.text()), 200);
         Assert.assertTrue(deleteresponse.text().contains("Account deleted!"));
-        deleted = true;
     }
 
-//    @Test
-//    public void testUserLifeCycle(){
-//
-//        email = UserData.uniqueEmail();
-//
-//        user = UserData.validUser(email);
-//
-//        //create
-//
-//        APIResponse response = userApi.createAccount(user);
-//
-//        String responseBody= response.text();
-//
-//        int responseCode = JsonPath.read(responseBody,"$.responseCode");
-//
-//        Assert.assertEquals(responseCode,201);
-//
-//        Assert.assertEquals(JsonPath.read(responseBody,"$.message"),"User created!");
-//
-//        //get
-//
-//        APIResponse getResponse= userApi.getUserDetailbyEmail(email);
-//
-//        System.out.println(getResponse.status());
-//
-//        Assert.assertEquals(getResponse.status(),200);
-//
-//        //update
-//
-//        user.put("firstname","johnny");
-//        APIResponse updateResponse = userApi.updateAccount(user);
-//
-//        System.out.println(updateResponse.text());
-//        Assert.assertEquals(updateResponse.status(),200);
-//
-//        //get after update
-//
-//        APIResponse getafterupdate= userApi.getUserDetailbyEmail(email);
-//        System.out.println(getafterupdate.text());
-//
-//        //delete
-//
-//        APIResponse deleteResponse= userApi.deleteAccount(email,user.get("password"));
-//
-//        Assert.assertEquals(deleteResponse.status(),200);
-//
-//        System.out.println(deleteResponse.text());
-//
-//        Assert.assertTrue(deleteResponse.text().contains("Account deleted!"));
-//
-//    }
+
 }

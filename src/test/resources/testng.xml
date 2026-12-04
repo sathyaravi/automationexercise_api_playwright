@@ -4,6 +4,7 @@
     <test name="User Account API Tests">
         <classes>
             <class name="org.automation.tests.AccountAPITests"/>
+            <class name="org.automation.tests.IdempotencyTest"/>
         </classes>
     </test>
 
